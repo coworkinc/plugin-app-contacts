@@ -37,7 +37,19 @@
 			"entries": {
 				"routes": true,
 				"pages": true
-			}
+			},
+			"settings": [
+				{
+					"scope": "admin",
+					"page": "admin/general",
+					"label": "admin.nav.general",
+					"icon": "users",
+					"permission": "primary",
+					"search": [
+						"general.dav"
+					]
+				}
+			]
 		},
 		"sdk": "^1.0.0",
 		"isolated": true,

@@ -7,10 +7,10 @@ import { useLanguage } from "@mailflare/plugin-sdk/host/components/language-prov
 import { useCompose } from "@mailflare/plugin-sdk/host/components/compose/compose-context";
 import { useSelectedMailbox } from "@mailflare/plugin-sdk/host/components/mailbox-provider";
 import { Button } from "@mailflare/plugin-sdk/host/components/ui/button";
+import { PageHeader } from "@mailflare/plugin-sdk/host/design-system";
 import { Input } from "@mailflare/plugin-sdk/host/components/ui/input";
 import { List } from "@mailflare/plugin-sdk/host/components/ui/list";
 import { SectionRowSkeleton } from "@mailflare/plugin-sdk/host/components/page-skeletons";
-import { mobilePrimaryActionClass } from "@mailflare/plugin-sdk/host/components/page-header-utils";
 import { formatEmailAddress } from "@mailflare/plugin-sdk/host/lib/email/address";
 import { ContactDeleteDialog } from "./contact-delete-dialog";
 import { ContactEditDialog } from "./contact-edit-dialog";
@@ -56,15 +56,18 @@ export function ContactsPage() {
 	const items = contacts.data ?? [];
 
 	return (
-		<div className="px-6 py-10 lg:px-12">
+		<div className="@container/page px-6 py-10 lg:px-12">
 		<div className="w-full max-w-3xl space-y-6">
-			<div className="flex items-center justify-between gap-4">
-				<h1 className="text-2xl font-medium md:text-3xl">{t("contacts.title")}</h1>
-				<Button type="button" className={mobilePrimaryActionClass} onClick={openCreate} disabled={!mailboxId}>
-					<Plus className="h-4 w-4" />
-					{t("contacts.add")}
-				</Button>
-			</div>
+			<PageHeader
+				title={t("contacts.title")}
+				className="my-0"
+				primaryAction={(
+					<Button type="button" onClick={openCreate} disabled={!mailboxId}>
+						<Plus className="h-4 w-4" />
+						{t("contacts.add")}
+					</Button>
+				)}
+			/>
 
 			<div className="relative">
 				<Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
@@ -118,6 +121,7 @@ export function ContactsPage() {
 					</List>
 				)}
 			</section>
+			<div data-page-action-slot="" />
 		</div>
 
 			<ContactEditDialog

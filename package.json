@@ -51,7 +51,7 @@
 				}
 			]
 		},
-		"sdk": "^1.1.0",
+		"sdk": "^1.4.0",
 		"isolated": true,
 		"repository": "coworkinc/plugin-app-contacts"
 	},

@@ -1,3 +1,4 @@
+import { recordActivity } from "@mailflare/plugin-sdk/host/lib/activity/record";
 import { NextResponse } from "next/server";
 import { and, eq } from "drizzle-orm";
 import { getDb } from "@mailflare/plugin-sdk/host/db";
@@ -121,6 +122,7 @@ async function postHandler(request: Request) {
 	});
 	// A user with an address book (CalDAV/CardDAV set up) also gets the contact as a card on their devices.
 	if (saved) await mirrorContactSaved(env, access.mailbox.userId, saved);
+	if (!existing && saved) await recordActivity(env, { type: "contacts.created", actorUserId: user.id, metadata: { kind: "web" }, request });
 	if (!existing && saved) {
 		const avatarKey = await importGravatarAvatar(env, access.mailbox.userId, email);
 		if (avatarKey) {
@@ -205,6 +207,7 @@ async function deleteHandler(request: Request) {
 	await db
 		.delete(contacts)
 		.where(and(eq(contacts.userId, access.mailbox.userId), eq(contacts.email, email)));
+	if (existing) await recordActivity(env, { type: "contacts.deleted", actorUserId: user.id, metadata: { kind: "web" }, request });
 	return NextResponse.json({ ok: true });
 }
 
